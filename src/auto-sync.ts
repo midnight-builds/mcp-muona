@@ -176,10 +176,7 @@ export function last14DayRange(now: Date): { startDate: string; endDate: string 
 }
 
 export type AutoSyncSkipReason =
-	| "disabled"
-	| "already-running"
-	| "not-yet-eligible"
-	| "outside-window";
+	"disabled" | "already-running" | "not-yet-eligible" | "outside-window";
 
 export type AutoSyncDecision = { run: true } | { run: false; reason: AutoSyncSkipReason };
 

@@ -3,8 +3,7 @@ import { logger } from "../logger.ts";
 // Shared MCP tool-result shape. Text-only originally; the login tools also
 // need to hand back captcha screenshots, so the content union covers images.
 export type ToolContentBlock =
-	| { type: "text"; text: string }
-	| { type: "image"; data: string; mimeType: string };
+	{ type: "text"; text: string } | { type: "image"; data: string; mimeType: string };
 
 export type ToolResult = {
 	content: ToolContentBlock[];

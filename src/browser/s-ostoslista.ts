@@ -87,8 +87,7 @@ function apiKey(): string {
 }
 
 export type CallbackResult =
-	| { kind: "nonce"; nonce: string }
-	| { kind: "failed"; reason: "expired" | "error" | "cancelled" };
+	{ kind: "nonce"; nonce: string } | { kind: "failed"; reason: "expired" | "error" | "cancelled" };
 
 // Mirrors the app's LoginScreen onNavigationStateChange: only the final
 // /callback carries ?response=…&nonce=…; the earlier OIDC ?code= hop does not.

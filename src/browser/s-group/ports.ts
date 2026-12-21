@@ -4,12 +4,7 @@
 import type { LoginAges, LoginKind } from "../../store/login-history.ts";
 
 export type LoginPhase =
-	| "idle"
-	| "awaiting_captcha"
-	| "awaiting_otp"
-	| "awaiting_strong_auth"
-	| "logged_in"
-	| "failed";
+	"idle" | "awaiting_captcha" | "awaiting_otp" | "awaiting_strong_auth" | "logged_in" | "failed";
 
 // A login sitting in one of these is waiting on a human step.
 export const PHASES_NEEDING_HUMAN: readonly LoginPhase[] = [
@@ -19,8 +14,7 @@ export const PHASES_NEEDING_HUMAN: readonly LoginPhase[] = [
 ];
 
 export type CsrfObservation =
-	| { kind: "token"; token: string }
-	| { kind: "logged_out"; detail: string };
+	{ kind: "token"; token: string } | { kind: "logged_out"; detail: string };
 
 // Anything else than 401/403 is not an auth signal and must not trigger a
 // relogin, hence the separate http_error kind.
@@ -33,8 +27,7 @@ export type ApiObservation =
 // logged-out signal. A page that simply never answered is an Error, not an
 // observation: it is no auth signal and must not trigger a relogin.
 export type PageObservation =
-	| { kind: "ok"; body: unknown }
-	| { kind: "logged_out"; detail: string };
+	{ kind: "ok"; body: unknown } | { kind: "logged_out"; detail: string };
 
 export interface SiteDriver {
 	// Cheap path: a plain HTTP request carrying the profile's cookies.
