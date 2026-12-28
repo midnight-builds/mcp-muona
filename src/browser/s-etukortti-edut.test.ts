@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { SearchItemResult } from "../store/receipts-db.ts";
-import { matchCouponPurchases, parseCouponPricing } from "./s-etukortti-edut.ts";
+import { matchCouponPurchases, PromotionSchema, parseCouponPricing } from "./s-etukortti-edut.ts";
 
 describe("parseCouponPricing", () => {
 	test("multi-word pack description with a same-unit normal price", () => {
@@ -98,5 +98,43 @@ describe("matchCouponPurchases", () => {
 		);
 
 		expect(result.evidence).toHaveLength(1);
+	});
+});
+
+describe("PromotionSchema", () => {
+	test("accepts discountInfo without discountedPrice or originalPrice", () => {
+		const parsed = PromotionSchema.parse({
+			type: "campaign",
+			id: 12345,
+			title: "Kampanjaetu",
+			discountInfo: {
+				type: "percentage",
+				originalPrice: { amount: 5.99, unit: "€" },
+			},
+		});
+		expect(parsed.id).toBe("12345");
+		expect(parsed.discountInfo?.discountedPrice).toBeUndefined();
+	});
+
+	test("accepts null discountInfo and nullable price fields", () => {
+		const withNullDiscount = PromotionSchema.parse({
+			type: "coupon",
+			id: "67890",
+			title: "Valitsemasi mehu",
+			discountInfo: null,
+		});
+		expect(withNullDiscount.discountInfo).toBeNull();
+
+		const withNullPrices = PromotionSchema.parse({
+			type: "campaign",
+			id: 67891,
+			title: "Kampanja",
+			discountInfo: {
+				originalPrice: null,
+				discountedPrice: null,
+			},
+		});
+		expect(withNullPrices.discountInfo?.originalPrice).toBeNull();
+		expect(withNullPrices.discountInfo?.discountedPrice).toBeNull();
 	});
 });
