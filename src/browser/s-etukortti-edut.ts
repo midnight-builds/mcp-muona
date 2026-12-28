@@ -28,10 +28,11 @@ export const PromotionSchema = z.object({
 	validTo: z.string().optional(),
 	discountInfo: z
 		.object({
-			type: z.string(),
-			originalPrice: z.object({ amount: z.number(), unit: z.string() }),
-			discountedPrice: z.object({ amount: z.number(), unit: z.string() }),
+			type: z.string().optional(),
+			originalPrice: z.object({ amount: z.number(), unit: z.string() }).nullable().optional(),
+			discountedPrice: z.object({ amount: z.number(), unit: z.string() }).nullable().optional(),
 		})
+		.nullable()
 		.optional(),
 	pobCount: z.number().optional(),
 	favorite: z.boolean().optional(),
